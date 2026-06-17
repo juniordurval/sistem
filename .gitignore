@@ -1,0 +1,13 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Temporales de editores
+.vscode/
+.idea/
+*.swp
+*.log
+
+# Variables de entorno (si se usaran en local)
+.env
+.env.local

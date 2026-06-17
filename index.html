@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tareas Cloud — UAB FIT</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Supabase JS v2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Tareas Cloud</h1>
+        <p>Práctica de Cloud Computing - UAB FIT</p>
+    </header>
+
+    <main class="container">
+        <section class="card form-section">
+            <h2>Nueva Tarea</h2>
+            <div class="form-group">
+                <input type="text" id="titulo" placeholder="¿Qué hay que hacer?">
+                <input type="text" id="responsable" placeholder="Responsable">
+                <button id="btn-agregar" onclick="agregarTarea()">Agregar Tarea</button>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <div class="list-header">
+                <h2>Mis Tareas</h2>
+                <span id="contador" class="badge">0</span>
+            </div>
+            
+            <div id="tareas-container">
+                <!-- Las tareas se cargarán aquí dinámicamente -->
+                <p class="empty-state">Cargando tareas...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

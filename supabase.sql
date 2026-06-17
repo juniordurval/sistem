@@ -1,0 +1,19 @@
+CREATE TABLE tareas (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  titulo TEXT NOT NULL,
+  responsable TEXT NOT NULL,
+  completada BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Habilitar Seguridad de Nivel de Fila (RLS)
+ALTER TABLE tareas ENABLE ROW LEVEL SECURITY;
+
+-- Crear política de acceso público (Lectura/Escritura para todos)
+CREATE POLICY "acceso_publico" ON tareas
+FOR ALL
+USING (true)
+WITH CHECK (true);
+
+-- Habilitar Realtime para esta tabla
+ALTER PUBLICATION supabase_realtime ADD TABLE tareas;
